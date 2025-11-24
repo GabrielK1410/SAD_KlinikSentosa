@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Informasi Klinik Sentosa</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+      <div class="login-container">
+        <div class="login-header">
+          <h1>🏥 Klinik Sentosa</h1>
+          <p>Sistem Informasi Manajemen Klinik</p>
+        </div>
+        <div class="login-form">
+          <h2>Login</h2>
+          <div class="form-group">
+            <label>Username</label>
+            <input
+              type="text"
+              id="loginUsername"
+              placeholder="Masukkan username"
+            />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Masukkan password"
+            />
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <select id="loginRole">
+              <option value="admin">Admin</option>
+              <option value="dokter">Dokter</option>
+              <option value="apoteker">Apoteker</option>
+            </select>
+          </div>
+          <button onclick="app.login()" class="btn btn-primary">Login</button>
+          <div class="login-info">
+            <p><strong>Demo Accounts:</strong></p>
+            <p>Admin: admin/admin123</p>
+            <p>Dr. Umum: dr_umum/umum123</p>
+            <p>Dr. Spesialis: dr_spesialis/spesialis123</p>
+            <p>Apoteker: apoteker/apoteker123</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardPage" class="page">
+      <nav class="navbar">
+        <div class="navbar-brand">
+          <h2>🏥 Klinik Sentosa</h2>
+        </div>
+        <div class="navbar-user">
+          <span id="userInfo"></span>
+          <button onclick="app.logout()" class="btn btn-secondary">
+            Logout
+          </button>
+        </div>
+      </nav>
+
+      <div class="container">
+        <div class="sidebar">
+          <div id="menuContainer"></div>
+        </div>
+
+        <div class="main-content">
+          <!-- Dashboard Home -->
+          <div id="dashboardHome" class="content-section active">
+            <h2>Dashboard</h2>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <h3>Pasien Hari Ini</h3>
+                <p class="stat-number" id="statPasienHariIni">0</p>
+              </div>
+              <div class="stat-card">
+                <h3>Antrian Aktif</h3>
+                <p class="stat-number" id="statAntrianAktif">0</p>
+              </div>
+              <div class="stat-card">
+                <h3>Total Pasien</h3>
+                <p class="stat-number" id="statTotalPasien">0</p>
+              </div>
+              <div class="stat-card">
+                <h3>Pendapatan Hari Ini</h3>
+                <p class="stat-number" id="statPendapatan">Rp 0</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pendaftaran Pasien -->
+          <div id="pendaftaranPasien" class="content-section">
+            <h2>Pendaftaran Pasien</h2>
+            <div class="form-card">
+              <div class="form-group">
+                <label>Cari Pasien Lama (NIK/Nama)</label>
+                <input
+                  type="text"
+                  id="searchPasien"
+                  placeholder="Masukkan NIK atau Nama"
+                />
+                <button onclick="app.searchPasien()" class="btn btn-secondary">
+                  Cari
+                </button>
+              </div>
+              <div id="searchResults"></div>
+
+              <h3>Data Pasien</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>NIK *</label>
+                  <input
+                    type="text"
+                    id="pasienNIK"
+                    placeholder="16 digit NIK"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Nama Lengkap *</label>
+                  <input
+                    type="text"
+                    id="pasienNama"
+                    placeholder="Nama lengkap pasien"
+                  />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Tanggal Lahir *</label>
+                  <input type="date" id="pasienTglLahir" />
+                </div>
+                <div class="form-group">
+                  <label>Jenis Kelamin *</label>
+                  <select id="pasienJK">
+                    <option value="">Pilih</option>
+                    <option value="L">Laki-laki</option>
+                    <option value="P">Perempuan</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>No. Telepon *</label>
+                  <input
+                    type="tel"
+                    id="pasienTelp"
+                    placeholder="08xxxxxxxxxx"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Alamat</label>
+                  <input
+                    type="text"
+                    id="pasienAlamat"
+                    placeholder="Alamat lengkap"
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Layanan *</label>
+                <select id="pasienLayanan">
+                  <option value="">Pilih Layanan</option>
+                  <option value="umum">Dokter Umum</option>
+                  <option value="spesialis">Dokter Spesialis</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Keluhan Awal *</label>
+                <textarea
+                  id="pasienKeluhan"
+                  rows="3"
+                  placeholder="Keluhan pasien"
+                ></textarea>
+              </div>
+              <button onclick="app.daftarPasien()" class="btn btn-primary">
+                Daftarkan Pasien
+              </button>
+            </div>
+          </div>
+
+          <!-- Manajemen Antrian -->
+          <div id="manajemenAntrian" class="content-section">
+            <h2>Manajemen Antrian</h2>
+            <div class="antrian-container">
+              <div class="antrian-display">
+                <h3>Nomor Antrian Sekarang</h3>
+                <div class="current-queue" id="currentQueueNumber">-</div>
+              </div>
+              <div class="antrian-list">
+                <h3>Daftar Antrian</h3>
+                <div id="queueList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pemeriksaan Pasien -->
+          <div id="pemeriksaanPasien" class="content-section">
+            <h2>Pemeriksaan Pasien</h2>
+            <div class="form-card">
+              <div class="patient-queue-list">
+                <h3>Daftar Pasien</h3>
+                <div id="doctorQueueList"></div>
+              </div>
+              <div id="pemeriksaanForm" style="display: none">
+                <h3>Form Pemeriksaan</h3>
+                <div class="patient-info" id="currentPatientInfo"></div>
+
+                <!-- Rekam Medis Section -->
+                <div
+                  id="rekamMedisSection"
+                  style="display: none; margin-bottom: 20px"
+                >
+                  <div
+                    style="
+                      background: #e3f2fd;
+                      padding: 15px;
+                      border-radius: 8px;
+                      border-left: 4px solid #2196f3;
+                    "
+                  >
+                    <h4 style="color: #1976d2; margin-bottom: 10px">
+                      📋 Riwayat Rekam Medis Pasien
+                    </h4>
+                    <div id="rekamMedisList"></div>
+                  </div>
+                </div>
+
+                <h4>Data Pemeriksaan Saat Ini</h4>
+                <div class="form-group">
+                  <label>Tekanan Darah</label>
+                  <input
+                    type="text"
+                    id="tekananDarah"
+                    placeholder="120/80 mmHg"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Suhu Tubuh (°C)</label>
+                  <input
+                    type="number"
+                    id="suhuTubuh"
+                    placeholder="36.5"
+                    step="0.1"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Berat Badan (kg)</label>
+                  <input type="number" id="beratBadan" placeholder="60" />
+                </div>
+                <div class="form-group">
+                  <label>Tinggi Badan (cm)</label>
+                  <input type="number" id="tinggiBadan" placeholder="170" />
+                </div>
+                <div class="form-group">
+                  <label>Diagnosis *</label>
+                  <textarea
+                    id="diagnosis"
+                    rows="3"
+                    placeholder="Diagnosis penyakit"
+                  ></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Catatan Pemeriksaan</label>
+                  <textarea
+                    id="catatanPemeriksaan"
+                    rows="3"
+                    placeholder="Catatan tambahan, alergi, dll"
+                  ></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Biaya Pemeriksaan (Rp)</label>
+                  <input type="number" id="biayaPemeriksaan" value="50000" />
+                </div>
+                <button
+                  onclick="app.simpanPemeriksaan()"
+                  class="btn btn-primary"
+                >
+                  Simpan & Buat Resep
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Resep Digital -->
+          <div id="inputResep" class="content-section">
+            <h2>Input Resep Digital</h2>
+            <div class="form-card">
+              <div id="resepPatientInfo"></div>
+              <h3>Tambah Obat</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nama Obat</label>
+                  <input
+                    type="text"
+                    id="resepObat"
+                    list="obatList"
+                    placeholder="Pilih nama obat"
+                  />
+                  <datalist id="obatList"></datalist>
+                </div>
+                <div class="form-group">
+                  <label>Jumlah</label>
+                  <input
+                    type="number"
+                    id="resepJumlah"
+                    placeholder="Jumlah"
+                    min="1"
+                  />
+                </div>
+              </div>
+              <div id="obatStokInfo"></div>
+              <div class="form-group">
+                <label>Dosis & Aturan Pakai</label>
+                <textarea
+                  id="resepDosis"
+                  rows="2"
+                  placeholder="Contoh: 3x1 sehari sesudah makan"
+                ></textarea>
+              </div>
+              <button onclick="app.tambahObatResep()" class="btn btn-secondary">
+                Tambah Obat
+              </button>
+
+              <h3>Daftar Resep</h3>
+              <div id="daftarResep"></div>
+              <button onclick="app.simpanResep()" class="btn btn-primary">
+                Kirim ke Apotek
+              </button>
+            </div>
+          </div>
+
+          <!-- Pembayaran & Validasi Obat (Apoteker) -->
+          <div id="pembayaranApoteker" class="content-section">
+            <h2>Pembayaran & Validasi Obat</h2>
+            <div class="alert alert-warning">
+              <strong>💊 Alur Apoteker:</strong><br />
+              1. Terima resep dari dokter yang sudah selesai pemeriksaan<br />
+              2. Proses pembayaran (biaya pemeriksaan + obat)<br />
+              3. Setelah pembayaran lunas, siapkan dan serahkan obat kepada
+              pasien
+            </div>
+
+            <div class="form-card">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 15px;
+                "
+              >
+                <h3>📋 Resep Menunggu Pembayaran</h3>
+                <button
+                  onclick="app.refreshPembayaran()"
+                  class="btn btn-secondary"
+                >
+                  🔄 Refresh
+                </button>
+              </div>
+              <div id="pembayaranList"></div>
+            </div>
+
+            <div class="form-card" style="margin-top: 20px">
+              <h3>✅ Resep Siap Diambil (Sudah Dibayar)</h3>
+              <div id="apotekResepList"></div>
+            </div>
+          </div>
+
+          <!-- Manajemen Stok Obat -->
+          <div id="manajemenStok" class="content-section">
+            <h2>Manajemen Stok Obat</h2>
+            <div class="form-card">
+              <h3>Tambah Obat Baru</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nama Obat</label>
+                  <input
+                    type="text"
+                    id="stokNamaObat"
+                    placeholder="Nama obat"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Stok Awal</label>
+                  <input
+                    type="number"
+                    id="stokJumlah"
+                    placeholder="Jumlah"
+                    min="0"
+                  />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Harga Satuan (Rp)</label>
+                  <input
+                    type="number"
+                    id="stokHarga"
+                    placeholder="Harga"
+                    min="0"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Satuan</label>
+                  <input
+                    type="text"
+                    id="stokSatuan"
+                    placeholder="tablet/botol/strip"
+                    value="tablet"
+                  />
+                </div>
+              </div>
+              <button onclick="app.tambahStokObat()" class="btn btn-primary">
+                Tambah Obat
+              </button>
+            </div>
+            <div class="stok-table">
+              <h3>Daftar Stok Obat</h3>
+              <table id="stokObatTable">
+                <thead>
+                  <tr>
+                    <th>Nama Obat</th>
+                    <th>Stok</th>
+                    <th>Satuan</th>
+                    <th>Harga</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="stokObatBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Rekam Medis -->
+          <div id="rekamMedis" class="content-section">
+            <h2>Rekam Medis Pasien</h2>
+            <div class="form-card">
+              <h3>Cari Rekam Medis Pasien</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Cari Pasien (NIK/Nama)</label>
+                  <input
+                    type="text"
+                    id="searchRekamMedis"
+                    placeholder="Masukkan NIK atau Nama"
+                  />
+                </div>
+                <button
+                  onclick="app.cariRekamMedis()"
+                  class="btn btn-secondary"
+                >
+                  🔍 Cari
+                </button>
+              </div>
+              <div id="searchRekamMedisResults"></div>
+            </div>
+
+            <div id="detailRekamMedis" style="display: none">
+              <div class="form-card">
+                <div id="pasienRekamMedisInfo"></div>
+                <h3>Riwayat Pemeriksaan</h3>
+                <div id="riwayatPemeriksaanList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Laporan -->
+          <div id="laporan" class="content-section">
+            <h2>Laporan Harian</h2>
+            <div class="filter-card">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Tanggal</label>
+                  <input type="date" id="laporanTanggal" />
+                </div>
+                <button
+                  onclick="app.tampilkanLaporan()"
+                  class="btn btn-secondary"
+                >
+                  Tampilkan
+                </button>
+              </div>
+            </div>
+            <div id="laporanContent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supabase Backend Integration -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
