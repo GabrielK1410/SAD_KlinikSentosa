@@ -42,7 +42,7 @@ Aplikasi ini memiliki 3 role pengguna dengan fitur spesifik:
 1.  **Clone Repository**
 
     ```bash
-    git clone https://github.com/username/klinik-sentosa.git
+    git clone https://github.com/GabrielK1410/SAD-KlinikSentosa.git
     cd klinik-sentosa
     ```
 
